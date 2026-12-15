@@ -2,4 +2,4 @@
 
 ## Presentation Video
 
-[Watch my presentation]((https://youtu.be/0ipJbdpP40k))
+https://youtu.be/0ipJbdpP40k
