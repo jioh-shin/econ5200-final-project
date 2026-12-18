@@ -36,8 +36,8 @@ else:
     estimate = r["trimmed_estimate"]
     se = r["trimmed_se"]
     n = r["trimmed_n"]
-    low = estimate - 1.96 * se
-    high = estimate + 1.96 * se
+    low = r["trimmed_ci_low"]
+    high = r["trimmed_ci_high"]
 
 # Adjust the effect and interval under assumed fixed bias.
 adjusted = estimate - bias
@@ -45,12 +45,17 @@ ci_low = low - bias
 ci_high = high - bias
 
 st.subheader("Counterfactual Earnings Effect")
+st.caption(
+    "The estimated effect represents an average "
+    "treatment effect under the identification assumptions, "
+    "not an individual earnings prediction."
+)
 
 c1, c2, c3 = st.columns(3)
 
-c1.metric("Estimated annual earnings change", f"${adjusted:,.0f}")
+c1.metric("Scenario-adjusted annual earnings effect", f"${adjusted:,.0f}")
 
-c2.metric("95% confidence interval", f"[${ci_low:,.0f}, ${ci_high:,.0f}]")
+c2.metric("95% CI conditional on assumed bias", f"[${ci_low:,.0f}, ${ci_high:,.0f}]")
 
 c3.metric("Sample size", f"{n:,}")
 
@@ -79,15 +84,20 @@ fig.add_vline(
     x=0,
     line_dash="dash",
     line_color="gray",
-    annotation_text="Zero effect"
+    annotation_text=(
+        "Zero effect / Decision threshold"
+        if threshold == 0
+        else "Zero effect"
+    )
 )
 
-fig.add_vline(
-    x=threshold,
-    line_dash="dash",
-    line_color="orange",
-    annotation_text="Decision threshold"
-)
+if threshold != 0:
+    fig.add_vline(
+        x=threshold,
+        line_dash="dash",
+        line_color="orange",
+        annotation_text="Decision threshold"
+    )
 
 fig.update_layout(
     xaxis_title="Annual earnings change (2010 USD)",

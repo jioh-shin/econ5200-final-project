@@ -14,6 +14,8 @@
     "threshold": 3000,
     "trimmed_estimate": 374.1913739712945,
     "trimmed_se": 2283.8686564401246,
+    "trimmed_ci_low": -4102.108938071232,
+    "trimmed_ci_high": 4850.491686013821,
     "trimmed_n": 1086,
     "robustness_value": 0.02582025849076796
 }
