@@ -1,0 +1,19 @@
+{
+    "question": "Should Young Job Seekers Prioritize Large Employers?",
+    "design": "Double Machine Learning (IRM)",
+    "estimand": "Average Treatment Effect (ATE)",
+    "estimate": 1923.5553967067228,
+    "se": 2547.223279217103,
+    "ci_low": -3068.910491140813,
+    "ci_high": 6916.021284554258,
+    "n": 1391,
+    "n_treated": 129,
+    "n_control": 1262,
+    "unit": "Annual earnings in 2010 USD",
+    "baseline": 29771.692201422087,
+    "threshold": 3000,
+    "trimmed_estimate": 374.1913739712945,
+    "trimmed_se": 2283.8686564401246,
+    "trimmed_n": 1086,
+    "robustness_value": 0.02582025849076796
+}
